@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FLEXA Technology — Interactive Presentation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loader" class="loader">
+        <div class="loader-content">
+            <div class="loader-logo">FLEXA</div>
+            <div class="loader-subtitle">Technology</div>
+            <div class="loader-progress">
+                <div class="loader-track">
+                    <div class="loader-bar" id="loader-bar"></div>
+                </div>
+                <div class="loader-text" id="loader-text">Loading presentation...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Landing / Cover Page -->
+    <div id="landing" class="landing">
+        <div class="landing-bg">
+            <div class="landing-glow"></div>
+            <div class="landing-grid"></div>
+        </div>
+        <div class="landing-content">
+            <div class="landing-eyebrow">Interactive Presentation</div>
+            <h1 class="landing-title">
+                <span class="line1">FLEXA</span>
+                <span class="line2">Technology</span>
+            </h1>
+            <p class="landing-desc">Browse the presentation like a premium magazine.</p>
+            <button id="enter-btn" class="enter-btn">
+                <span>Enter Presentation</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+        </div>
+        <div class="landing-hint">Use arrow keys or click to turn pages</div>
+    </div>
+
+    <!-- Full-Page Cover View (Page 1) -->
+    <div id="cover-view" class="cover-view hidden">
+        <div class="cover-view-header">
+            <div class="header-logo">FLEXA</div>
+            <div class="header-controls">
+                <a href="flexa-technology.pdf" target="_blank" rel="noopener noreferrer" class="download-btn" title="Download PDF">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    <span>Download PDF</span>
+                </a>
+                <button id="btn-close-cover" class="icon-btn" title="Close">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+        </div>
+        <div class="cover-view-stage">
+            <img id="cover-image" src="pages/page_001.jpg" alt="Cover slide">
+        </div>
+        <div class="cover-view-footer">
+            <button id="btn-begin-reading" class="begin-btn">
+                <span>Begin Reading</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+            <div class="cover-hint">Press <kbd>→</kbd> or click to start</div>
+        </div>
+    </div>
+
+    <!-- Flipbook Container (Pages 2–11) -->
+    <div id="flipbook-wrapper" class="flipbook-wrapper hidden">
+        <div class="flipbook-header">
+            <div class="header-logo">FLEXA</div>
+            <div class="header-controls">
+                <a href="flexa-technology.pdf" target="_blank" rel="noopener noreferrer" class="download-btn-sm" title="Download PDF">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    <span>Download PDF</span>
+                </a>
+                <button id="btn-thumbs" class="icon-btn" title="Thumbnails">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg>
+                </button>
+                <button id="btn-fullscreen" class="icon-btn" title="Fullscreen">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+                </button>
+                <button id="btn-close" class="icon-btn" title="Close">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="flipbook-stage">
+            <div class="flipbook-container">
+                <div id="flipbook" class="flipbook"></div>
+            </div>
+
+            <!-- Side Navigation Arrows -->
+            <button id="side-arrow-prev" class="side-arrow side-arrow-prev" title="Previous page">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <button id="side-arrow-next" class="side-arrow side-arrow-next" title="Next page">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+        </div>
+
+        <!-- Navigation -->
+        <div class="flipbook-nav">
+            <button id="btn-prev" class="nav-btn nav-prev">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <div class="page-counter">
+                <span id="page-current">2</span>
+                <span class="counter-sep">/</span>
+                <span id="page-total">11</span>
+            </div>
+            <button id="btn-next" class="nav-btn nav-next">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+        </div>
+
+        <!-- Progress dots -->
+        <div class="progress-dots" id="progress-dots"></div>
+
+        <!-- Thumbnail Panel -->
+        <div id="thumb-panel" class="thumb-panel">
+            <div class="thumb-panel-header">
+                <span>Pages</span>
+                <button id="btn-close-thumbs" class="icon-btn small">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div class="thumb-grid" id="thumb-grid"></div>
+        </div>
+    </div>
+
+    <!-- PageFlip library from CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
